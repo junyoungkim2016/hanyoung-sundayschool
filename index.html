@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한영교회 문방구 포인트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 위에서 아래로 이름 찾기, 선택한 친구의 기록, 선생님 입력창. 노트지 느낌의 노란 종이가 주인공 */
+:root{--bg:#eef5ff;--paper:#fff6c7;--card:#fff;--ink:#1f2a3a;--mute:#52606f;--line:#d8e3ee;--rule:#e3d48a;--accent:#1f6b42;--onaccent:#fff;--sun:#ffc233;--sunink:#3a2a00;--coral:#e8836b;--bad:#b83a25;--display:"Jua","Gowun Dodum",sans-serif;--body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2e;--paper:#2b2916;--card:#16233f;--ink:#eef3ff;--mute:#a6b6d8;--line:#2a3d6a;--rule:#5c5524;--accent:#5fd093;--onaccent:#0f1a2e;--sun:#ffd25e;--coral:#ff8f78;--bad:#ff8f78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a2e;--paper:#2b2916;--card:#16233f;--ink:#eef3ff;--mute:#a6b6d8;--line:#2a3d6a;--rule:#5c5524;--accent:#5fd093;--onaccent:#0f1a2e;--sun:#ffd25e;--coral:#ff8f78;--bad:#ff8f78;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px 0 8px}
+.top h1{font-size:clamp(30px,6vw,44px);line-height:1.15}
+.top p{margin:6px 0 0;color:var(--mute)}
+.pencil{width:96px;height:32px;flex:none}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div>
+        <h1>한영교회 문방구 포인트</h1>
+        <p>포인트는 일요일에만 받아요. 이름을 찾으면 내 포인트를 볼 수 있어요.</p>
+      </div>
+      <svg class="pencil" viewBox="0 0 120 40" aria-hidden="true"><g transform="rotate(-8 60 20)"><rect x="6" y="12" width="78" height="16" fill="#ffc233" stroke="#3a2a00" stroke-width="2.5"/><rect x="6" y="12" width="14" height="16" fill="#e8836b" stroke="#3a2a00" stroke-width="2.5"/><path d="M84 12L110 20L84 28Z" fill="#f6dcb4" stroke="#3a2a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M101 17L110 20L101 23Z" fill="#3a2a00"/></g></svg>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<style>
+.paper{background:var(--paper);border-radius:24px;border-left:10px solid var(--coral);padding:26px 24px 28px 28px;margin:14px 0;display:flex;flex-direction:column;gap:14px}
+.paper h2{font-size:28px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label,.lbl{font-size:16px;color:var(--mute)}
+.inp{min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);width:100%}
+.inp:focus-visible{border-color:var(--accent)}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.kid{width:100%;min-height:72px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:0}
+.kid:hover{border-color:var(--accent)}
+.kid[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent) inset}
+.kid .n{font-family:var(--display);font-size:21px;line-height:1.3;overflow-wrap:anywhere}
+.kid .p{color:var(--mute);font-size:16px}
+.empty{color:var(--mute);margin:0}
+.note{margin:0;color:var(--mute);font-size:16px}
+</style>
+<section class="paper" aria-labelledby="h-find">
+  <h2 id="h-find">내 포인트 찾기</h2>
+  <div class="field">
+    <label for="q">이름</label>
+    <input class="inp" id="q" type="search" autocomplete="off" placeholder="이름을 입력해 보세요">
+  </div>
+  <ul class="kids" id="list" aria-label="친구 목록"></ul>
+  <p class="empty" id="status" aria-live="polite">불러오는 중이에요.</p>
+</section>
+
+<style>
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 22px 24px;margin:14px 0;display:flex;flex-direction:column;gap:14px}
+.card h2{font-size:28px}
+.total{display:flex;align-items:baseline;gap:8px}
+.total .big{font-family:var(--display);font-size:clamp(52px,12vw,76px);line-height:1;color:var(--accent)}
+.total .u{font-family:var(--display);font-size:26px}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hist li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 0;border-top:2px dashed var(--line)}
+.hist .d{color:var(--mute);font-size:16px;min-width:5.6em}
+.hist .r{flex:1 1 120px}
+.hist .a{font-family:var(--display);font-size:22px;min-width:3.2em;text-align:right}
+.hist .a.plus{color:var(--accent)}
+.hist .a.minus{color:var(--bad)}
+.mini{min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:16px}
+.mini:hover{border-color:var(--bad)}
+</style>
+<section class="card" id="detail" hidden aria-live="polite"></section>
+
+<style>
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row .field{flex:1 1 200px}
+.btn{min-height:48px;padding:8px 22px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:var(--onaccent);font-family:var(--display);font-size:19px}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+legend{padding:0;font-size:16px;color:var(--mute);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:46px;padding:4px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-family:var(--display);font-size:18px}
+.seg input:checked+span{background:var(--sun);border-color:var(--sun);color:var(--sunink)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.msg{margin:0;min-height:1.6em;font-size:17px}
+.msg.ok{color:var(--accent)}
+.msg.no{color:var(--bad)}
+.sub{font-size:21px;font-family:var(--display)}
+.sep{border:0;border-top:2px dashed var(--line);margin:4px 0;width:100%}
+</style>
+<section class="card" id="teacher" hidden aria-labelledby="h-teacher">
+  <h2 id="h-teacher">선생님 메뉴</h2>
+  <p class="note">이름은 이름만 적어 주세요. 이 페이지를 볼 수 있는 사람은 모두 이름과 포인트를 볼 수 있어요.</p>
+
+  <div class="row">
+    <div class="field">
+      <label for="newname">새 친구 이름</label>
+      <input class="inp" id="newname" type="text" maxlength="20" autocomplete="off">
+    </div>
+    <button class="btn alt" id="addkid" type="button">친구 추가</button>
+  </div>
+  <p class="msg" id="addmsg" aria-live="polite"></p>
+
+  <hr class="sep">
+
+  <p class="sub" id="selname">위에서 친구를 먼저 골라 주세요.</p>
+  <fieldset>
+    <legend>무엇 때문인가요?</legend>
+    <div class="seg" id="reasons">
+      <label><input type="radio" name="reason" value="출석" data-kind="earn" checked><span>출석</span></label>
+      <label><input type="radio" name="reason" value="문방구 교환" data-kind="spend"><span>문방구에서 사용</span></label>
+    </div>
+  </fieldset>
+  <div class="row">
+    <div class="field">
+      <label for="date">날짜</label>
+      <select class="inp" id="date"></select>
+    </div>
+    <div class="field">
+      <label for="amt">포인트</label>
+      <input class="inp" id="amt" type="number" min="1" step="1" value="1" inputmode="numeric">
+    </div>
+    <button class="btn" id="apply" type="button">기록하기</button>
+  </div>
+  <p class="note" id="dayhint"></p>
+  <p class="msg" id="applymsg" aria-live="polite"></p>
+</section>
+
+</main>
+
+<style>
+footer{padding:20px 0 48px;color:var(--mute);font-size:15px}
+</style>
+<footer><div class="wrap">포인트는 일요일에만 받을 수 있어요. 모은 포인트는 문방구에서 학용품으로 바꿔요.</div></footer>
+
+<script>
+(function(){
+  var db=null, canEdit=false, kids=[], logs=[], sel=null, loaded={kids:false,log:false};
+  function $(s){return document.querySelector(s)}
+  function h(tag,props){
+    var e=document.createElement(tag),p=props||{};
+    for(var k in p){var v=p[k];
+      if(k==="class")e.className=v;
+      else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);
+      else if(v===true)e.setAttribute(k,"");
+      else if(v!==false&&v!=null)e.setAttribute(k,v);
+    }
+    for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}
+    return e;
+  }
+  function fmt(n){return Number(n).toLocaleString("ko-KR")}
+  function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  function isSunday(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return false;return new Date(+m[1],+m[2]-1,+m[3]).getDay()===0}
+  function shortDate(s){var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||"");return m?(+m[1])+"월 "+(+m[2])+"일":""}
+  function rid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+  function rows(s){
+    var out=[],docs=s&&s.docs;
+    function add(d){var v=typeof d.data==="function"?d.data():d.data;out.push(Object.assign({id:d.id},v||{}))}
+    if(docs&&docs.forEach)docs.forEach(add);else if(s&&s.forEach)s.forEach(add);
+    return out;
+  }
+  function total(id){var t=0;logs.forEach(function(l){if(l.kidId===id)t+=Number(l.delta)||0});return t}
+
+  function renderList(){
+    var q=$("#q").value.trim().toLowerCase(),ul=$("#list");
+    ul.textContent="";
+    var shown=kids.filter(function(k){return !q||String(k.name||"").toLowerCase().indexOf(q)>=0})
+      .sort(function(a,b){return String(a.name).localeCompare(String(b.name),"ko")});
+    shown.forEach(function(k){
+      var b=h("button",{class:"kid",type:"button","aria-pressed":String(sel===k.id),onclick:function(){sel=k.id;renderAll()}},
+        h("span",{class:"n"},k.name),h("span",{class:"p"},fmt(total(k.id))+"점"));
+      ul.append(h("li",null,b));
+    });
+    var st=$("#status");
+    if(!loaded.kids||!loaded.log)st.textContent="불러오는 중이에요.";
+    else if(!kids.length)st.textContent=canEdit?"아직 등록된 친구가 없어요. 아래 선생님 메뉴에서 추가해 주세요.":"아직 등록된 친구가 없어요. 선생님이 등록하면 여기에 나와요.";
+    else if(!shown.length)st.textContent="찾는 이름이 없어요. 철자를 다시 확인해 보세요.";
+    else st.textContent="";
+  }
+
+  function renderDetail(){
+    var box=$("#detail"),k=kids.filter(function(x){return x.id===sel})[0];
+    if(!k){box.hidden=true;box.textContent="";return}
+    box.hidden=false;box.textContent="";
+    var mine=logs.filter(function(l){return l.kidId===k.id}).sort(function(a,b){
+      return (b.date||"").localeCompare(a.date||"")||(Number(b.ts)||0)-(Number(a.ts)||0)});
+    box.append(h("h2",null,k.name+" 친구의 포인트"));
+    box.append(h("div",{class:"total"},h("span",{class:"big"},fmt(total(k.id))),h("span",{class:"u"},"점")));
+    if(!mine.length){box.append(h("p",{class:"empty"},"아직 기록이 없어요. 일요일에 예배에 오면 포인트가 쌓여요."));return}
+    var ul=h("ul",{class:"hist","aria-label":"포인트 기록"});
+    mine.slice(0,30).forEach(function(l){
+      var d=Number(l.delta)||0;
+      var li=h("li",null,
+        h("span",{class:"d"},shortDate(l.date)),
+        h("span",{class:"r"},l.reason||""),
+        h("span",{class:"a "+(d>=0?"plus":"minus")},(d>=0?"+":"-")+fmt(Math.abs(d))));
+      if(canEdit)li.append(h("button",{class:"mini",type:"button","aria-label":shortDate(l.date)+" "+(l.reason||"")+" 기록 취소",onclick:function(){undo(l)}},"기록 취소"));
+      ul.append(li);
+    });
+    box.append(ul);
+    if(mine.length>30)box.append(h("p",{class:"note"},"최근 30개만 보여요."));
+  }
+
+  function renderTeacher(){
+    var t=$("#teacher");t.hidden=!canEdit;
+    var k=kids.filter(function(x){return x.id===sel})[0];
+    $("#selname").textContent=k?"선택한 친구: "+k.name+" ("+fmt(total(k.id))+"점)":"위에서 친구를 먼저 골라 주세요.";
+    updateHint();
+  }
+  function kindNow(){var r=document.querySelector('input[name="reason"]:checked');return r?r.getAttribute("data-kind"):"earn"}
+  function updateHint(){
+    $("#dayhint").textContent="날짜는 1월부터 12월까지 일요일만 고를 수 있어요.";
+  }
+  function renderAll(){renderList();renderDetail();renderTeacher()}
+
+  function say(id,text,cls){var m=$(id);m.textContent=text;m.className="msg "+(cls||"")}
+  function failMsg(){return "저장하지 못했어요. 선생님 권한이 있는지, 인터넷이 연결됐는지 확인해 주세요."}
+
+  async function addKid(){
+    var name=$("#newname").value.trim();
+    if(!name){say("#addmsg","이름을 입력해 주세요.","no");return}
+    if(kids.some(function(k){return k.name===name})){say("#addmsg","같은 이름이 이미 있어요. 구분할 수 있게 적어 주세요.","no");return}
+    try{
+      var id=rid("k");
+      await db.doc("kids/"+id).set({name:name});
+      $("#newname").value="";sel=id;say("#addmsg",name+" 친구를 추가했어요.","ok");
+    }catch(e){say("#addmsg",failMsg(),"no")}
+  }
+  async function apply(){
+    var k=kids.filter(function(x){return x.id===sel})[0];
+    if(!k){say("#applymsg","먼저 위에서 친구를 골라 주세요.","no");return}
+    var r=document.querySelector('input[name="reason"]:checked'),kind=r.getAttribute("data-kind"),date=$("#date").value,n=Math.floor(Number($("#amt").value));
+    if(!date){say("#applymsg","날짜를 골라 주세요.","no");return}
+    if(!(n>=1)){say("#applymsg","포인트는 1 이상의 숫자로 적어 주세요.","no");return}
+    if(kind==="earn"&&!isSunday(date)){say("#applymsg","포인트는 일요일에만 줄 수 있어요. 일요일 날짜를 골라 주세요.","no");return}
+    if(kind==="spend"&&n>total(k.id)){say("#applymsg","가진 포인트("+fmt(total(k.id))+"점)보다 많이 쓸 수 없어요.","no");return}
+    var btn=$("#apply");btn.disabled=true;
+    try{
+      await db.doc("log/"+rid("l")).set({kidId:k.id,name:k.name,delta:kind==="earn"?n:-n,reason:r.value,date:date,ts:Date.now()});
+      say("#applymsg",k.name+" 친구에게 "+r.value+" "+(kind==="earn"?"+":"-")+fmt(n)+"점을 기록했어요.","ok");
+    }catch(e){say("#applymsg",failMsg(),"no")}
+    btn.disabled=false;
+  }
+  async function undo(l){
+    try{await db.doc("log/"+l.id).delete();say("#applymsg","기록을 취소했어요.","ok")}
+    catch(e){say("#applymsg",failMsg(),"no")}
+  }
+
+  $("#q").addEventListener("input",renderList);
+  $("#addkid").addEventListener("click",addKid);
+  $("#apply").addEventListener("click",apply);
+  $("#date").addEventListener("input",updateHint);
+  $("#reasons").addEventListener("change",updateHint);
+  $("#newname").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addKid()}});
+  (function(){
+    var s=$("#date"),now=new Date();now.setHours(0,0,0,0);
+    var y=now.getFullYear(),d=new Date(y,0,1),latest=null,grp=null,gm=-1;
+    d.setDate(1+(7-d.getDay())%7);
+    for(;d.getFullYear()===y;d.setDate(d.getDate()+7)){
+      var m=d.getMonth()+1,dd=d.getDate();
+      if(m!==gm){gm=m;grp=document.createElement("optgroup");grp.label=y+"년 "+m+"월";s.append(grp)}
+      var o=document.createElement("option");
+      o.value=y+"-"+String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
+      o.textContent=m+"월 "+dd+"일 (일)";grp.append(o);
+      if(d<=now)latest=o;
+    }
+    if(latest)latest.selected=true;
+  })();
+  renderAll();
+
+  async function boot(){
+    if(!(window.claude&&window.claude.use)){$("#status").textContent="이 페이지는 Claude에서 열어야 포인트를 볼 수 있어요.";return}
+    var user=null;
+    try{user=await window.claude.use("user")}catch(e){}
+    try{canEdit=user?!!(await user.canEdit()):false}catch(e){canEdit=false}
+    try{db=await window.claude.use("db")}catch(e){db=null}
+    if(!db){$("#status").textContent="포인트를 불러오지 못했어요. 로그인한 뒤 다시 열어 주세요.";return}
+    var timer=setTimeout(function(){if(!(loaded.kids&&loaded.log))$("#status").textContent="불러오는 데 오래 걸리고 있어요. 잠시 뒤에 다시 열어 주세요."},10000);
+    function done(){if(loaded.kids&&loaded.log)clearTimeout(timer)}
+    function onErr(){clearTimeout(timer);$("#status").textContent="포인트를 볼 권한이 없어요. 선생님께 공유를 요청해 주세요."}
+    db.collection("kids").onSnapshot(function(s){kids=rows(s);loaded.kids=true;done();renderAll()},onErr);
+    db.collection("log").onSnapshot(function(s){logs=rows(s);loaded.log=true;done();renderAll()},onErr);
+    renderAll();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
