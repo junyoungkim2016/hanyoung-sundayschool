@@ -144,6 +144,7 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
     <nav aria-label="주요 메뉴">
       <a href="#worship">예배 안내</a>
       <a href="#points">문방구 포인트</a>
+      <a href="#talent">달란트</a>
       <a href="#notice">공지</a>
       <a href="#schedule">일정</a>
       <a href="#media">사진과 영상</a>
@@ -208,10 +209,19 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
   </div>
 </section>
 
+<section class="sec" id="talent">
+  <div class="wrap">
+    <div class="titlerow"><h2>달란트</h2></div>
+    <p class="lead">달란트를 모으면 달란트 시장에서 쓸 수 있어요. 이름을 입력하면 내 달란트를 볼 수 있어요.</p>
+    <a class="btn" href="talent/">내 달란트 확인하기</a>
+  </div>
+</section>
+
 <section class="sec notice" id="notice">
   <div class="wrap">
     <div class="titlerow"><h2>공지</h2></div>
-    <p class="lead">새 소식이 생기면 여기에 올릴게요.</p>
+    <p class="lead" id="noticeempty">새 소식이 생기면 여기에 올릴게요.</p>
+    <div class="list" id="noticelist"></div>
   </div>
 </section>
 
@@ -231,10 +241,27 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
 
 </main>
 
+<script>
+fetch("notices.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var items=(j.items||[]).slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")}).slice(0,10);
+  if(!items.length)return;
+  document.getElementById("noticeempty").hidden=true;
+  var box=document.getElementById("noticelist");
+  items.forEach(function(n){
+    var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(n.date||""),d=m?(+m[1])+"."+(+m[2]):"";
+    var a=document.createElement("article");a.className="item";
+    var sp=document.createElement("span");sp.className="date";sp.textContent=d;
+    var dv=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p");
+    h.textContent=n.title||"";p.textContent=n.body||"";
+    dv.append(h);if(n.body)dv.append(p);a.append(sp,dv);box.append(a);
+  });
+}).catch(function(){});
+</script>
+
 <footer>
   <div class="wrap">
     <div><span class="name">한영교회 주일학교</span><span class="tag">예수님과 함께 자라요</span></div>
-    <div class="info-lines"><span>장소: KICS 서초 캠퍼스 6층 예배당</span><span>예배: 주일 오전 9시 30분</span></div>
+    <div class="info-lines"><span>장소: KICS 서초 캠퍼스 6층 예배당</span><span>예배: 주일 오전 9시 30분</span><a href="admin/" style="color:inherit;opacity:.6">선생님</a></div>
   </div>
 </footer>
 
