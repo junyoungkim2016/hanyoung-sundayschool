@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>선생님 관리 화면</title>
+<style>
+:root{--bg:#eef5ff;--card:#fff;--ink:#1f2a3a;--mute:#52606f;--line:#d8e3ee;--accent:#1f6b42;--sun:#ffc233;--bad:#b83a25}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 60px}
+h1{font-size:30px;margin:22px 0 4px}h2{font-size:22px;margin:0}
+.back{display:inline-block;margin-top:16px;color:var(--mute)}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{min-height:48px;padding:6px 20px;border-radius:999px;border:2px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+.tab[aria-selected=true]{background:var(--sun);border-color:var(--sun);font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:2px;flex:1 1 160px}
+label,legend{font-size:15px;color:var(--mute)}
+input,select,textarea{font:inherit;min-height:46px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);width:100%;background:#fff;color:inherit}
+textarea{min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.btn{min-height:46px;padding:6px 20px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:38px;padding:2px 14px;font-size:15px}
+.msg{margin:0;min-height:1.5em;font-size:16px}.ok{color:var(--accent)}.no{color:var(--bad)}
+.note{margin:0;color:var(--mute);font-size:15px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 16px;border-radius:999px;border:2px solid var(--line);color:var(--ink);font-size:17px;cursor:pointer}
+.seg input{width:auto;min-height:0}
+ul{list-style:none;margin:0;padding:0}
+.kids{display:flex;flex-wrap:wrap;gap:8px}
+.kid{min-height:44px;padding:4px 16px;border-radius:14px;border:2px solid var(--line);background:#fff;font:inherit;cursor:pointer}
+.kid[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.hist li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:2px dashed var(--line)}
+.plus{color:var(--accent)}.minus{color:var(--bad)}
+.steps{margin:0;padding-left:22px;color:var(--mute);font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 홈페이지로</a>
+<h1>선생님 관리 화면</h1>
+<p class="note">여기서 고친 내용은 아래 "복사하기"를 누르고 GitHub에 붙여 넣어야 홈페이지에 반영돼요. 이 화면만으로는 저장되지 않아요.</p>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="points" aria-selected="true">문방구 포인트</button>
+  <button class="tab" role="tab" data-tab="talents" aria-selected="false">달란트</button>
+  <button class="tab" role="tab" data-tab="notices" aria-selected="false">공지</button>
+</div>
+
+<div id="ledger">
+  <section class="card">
+    <h2 id="ltitle"></h2>
+    <p class="note" id="lhint"></p>
+    <div class="row">
+      <div class="field"><label for="newname">새 친구 이름</label><input id="newname" maxlength="20" autocomplete="off"></div>
+      <button class="btn alt" id="addkid" type="button">친구 추가</button>
+    </div>
+    <ul class="kids" id="kids"></ul>
+    <p class="msg" id="kmsg"></p>
+  </section>
+  <section class="card">
+    <h2 id="selname">친구를 먼저 골라 주세요</h2>
+    <div class="seg" id="kind">
+      <label><input type="radio" name="kind" value="earn" checked><span id="earnlabel">받기</span></label>
+      <label><input type="radio" name="kind" value="spend"><span id="spendlabel">쓰기</span></label>
+    </div>
+    <div class="row">
+      <div class="field" id="reasonbox"><label for="reason">이유</label><input id="reason" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label for="date">날짜 (일요일)</label><select id="date"></select></div>
+      <div class="field" style="flex:0 1 110px"><label for="amt">점수</label><input id="amt" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+      <button class="btn" id="apply" type="button">기록하기</button>
+    </div>
+    <p class="msg" id="amsg"></p>
+    <ul class="hist" id="hist"></ul>
+    <div class="row"><button class="btn alt sm" id="delkid" type="button">선택한 친구 지우기</button></div>
+  </section>
+</div>
+
+<div id="noticebox" hidden>
+  <section class="card">
+    <h2>공지 쓰기</h2>
+    <div class="row">
+      <div class="field" style="flex:0 1 190px"><label for="ndate">날짜</label><input id="ndate" type="date"></div>
+      <div class="field"><label for="ntitle">제목</label><input id="ntitle" maxlength="40" autocomplete="off"></div>
+    </div>
+    <div class="field"><label for="nbody">내용</label><textarea id="nbody" style="font-family:inherit;font-size:17px"></textarea></div>
+    <div class="row"><button class="btn" id="addnotice" type="button">공지 추가</button></div>
+    <p class="msg" id="nmsg"></p>
+    <ul class="hist" id="nlist"></ul>
+  </section>
+</div>
+
+<section class="card">
+  <h2>GitHub에 반영하기</h2>
+  <ol class="steps">
+    <li>"복사하기"를 누릅니다.</li>
+    <li>"GitHub에서 열기"를 눌러 편집 화면을 엽니다.</li>
+    <li>글 상자를 한 번 누르고 Ctrl+A(전체 선택), Ctrl+V(붙여넣기)를 합니다.</li>
+    <li>오른쪽 위 초록색 Commit changes를 두 번 누릅니다. 1~2분 뒤 반영돼요.</li>
+  </ol>
+  <div class="row">
+    <button class="btn" id="copy" type="button">복사하기</button>
+    <a class="btn alt" id="gh" target="_blank" rel="noopener" href="#" style="text-decoration:none;display:inline-flex;align-items:center">GitHub에서 열기</a>
+  </div>
+  <p class="msg" id="cmsg"></p>
+  <label for="out">저장될 내용 (직접 고치지 마세요)</label>
+  <textarea id="out" readonly></textarea>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const REPO="https://github.com/junyoungkim2016/hanyoung-sundayschool/edit/main/";
+const CFG={
+  points:{file:"points.json",title:"문방구 포인트 관리",hint:"포인트는 일요일에만 받아요. 출석하면 받고, 문방구에서 쓰면 줄어요.",earn:"출석(받기)",spend:"문방구 사용",earnR:"출석",spendR:"문방구 사용",free:false},
+  talents:{file:"talents.json",title:"달란트 관리",hint:"달란트를 받은 이유를 적고 점수를 기록해요.",earn:"달란트 받기",spend:"달란트 쓰기",earnR:"",spendR:"달란트 사용",free:true},
+  notices:{file:"notices.json"}
+};
+const data={};let tab="points",sel=null,ready=false;
+const fmt=n=>Number(n).toLocaleString("ko-KR");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function sd(s){const m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||"");return m?(+m[1])+"월 "+(+m[2])+"일":(s||"")}
+function say(id,t,c){const m=$(id);m.textContent=t;m.className="msg "+(c||"")}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+(function(){const s=$("#date"),now=new Date();now.setHours(0,0,0,0);const y=now.getFullYear(),d=new Date(y,0,1);let latest=null,gm=-1,grp;
+  d.setDate(1+(7-d.getDay())%7);
+  for(;d.getFullYear()===y;d.setDate(d.getDate()+7)){const m=d.getMonth()+1;
+    if(m!==gm){gm=m;grp=document.createElement("optgroup");grp.label=y+"년 "+m+"월";s.append(grp)}
+    const o=document.createElement("option");o.value=y+"-"+String(m).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");o.textContent=m+"월 "+d.getDate()+"일 (일)";grp.append(o);if(d<=now)latest=o}
+  if(latest)latest.selected=true;$("#ndate").value=today()})();
+
+Promise.all(Object.keys(CFG).map(k=>fetch("../"+CFG[k].file+"?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{data[k]=j}))).then(()=>{ready=true;render()}).catch(()=>{say("#kmsg","파일을 불러오지 못했어요. 새로고침 해 주세요.","no")});
+
+const total=k=>((data[tab].kids[k]||{}).log||[]).reduce((t,l)=>t+(Number(l.delta)||0),0);
+function out(){const d=data[tab];d.updated=today();$("#out").value=JSON.stringify(d,null,2)+"\n";$("#gh").href=REPO+CFG[tab].file;$("#copy").textContent="복사하기";say("#cmsg","","")}
+
+function render(){
+  if(!ready)return;
+  const isN=tab==="notices";
+  $("#ledger").hidden=isN;$("#noticebox").hidden=!isN;
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
+  if(isN){renderNotices();out();return}
+  const c=CFG[tab],kids=Object.keys(data[tab].kids||{}).sort((a,b)=>a.localeCompare(b,"ko"));
+  $("#ltitle").textContent=c.title;$("#lhint").textContent=c.hint;
+  $("#earnlabel").textContent=c.earn;$("#spendlabel").textContent=c.spend;
+  $("#reasonbox").hidden=!c.free;
+  if(sel&&!data[tab].kids[sel])sel=null;
+  const ul=$("#kids");ul.textContent="";
+  kids.forEach(k=>{const li=el("li"),b=el("button","kid",k);b.type="button";b.setAttribute("aria-pressed",String(sel===k));b.onclick=()=>{sel=k;say("#amsg","","");render()};li.append(b);ul.append(li)});
+  if(!kids.length)ul.append(el("li","note","아직 친구가 없어요. 위에서 추가해 주세요."));
+  $("#selname").textContent=sel?sel+" ("+fmt(total(sel))+"점)":"친구를 먼저 골라 주세요";
+  const h=$("#hist");h.textContent="";
+  if(sel){((data[tab].kids[sel].log)||[]).map((l,i)=>({l,i})).sort((a,b)=>(b.l.date||"").localeCompare(a.l.date||"")||b.i-a.i).slice(0,30).forEach(({l,i})=>{
+    const d=Number(l.delta)||0,li=el("li");li.append(el("span","note",sd(l.date)),el("span",null,l.reason||""),el("b",d>=0?"plus":"minus",(d>=0?"+":"-")+fmt(Math.abs(d))));
+    const u=el("button","btn alt sm","기록 취소");u.type="button";u.onclick=()=>{data[tab].kids[sel].log.splice(i,1);say("#amsg","기록을 취소했어요.","ok");render()};li.append(u);h.append(li)})}
+  out();
+}
+function renderNotices(){
+  const ul=$("#nlist");ul.textContent="";
+  const items=data.notices.items||[];
+  items.map((n,i)=>({n,i})).sort((a,b)=>(b.n.date||"").localeCompare(a.n.date||"")).forEach(({n,i})=>{
+    const li=el("li");const box=el("div");box.style.flex="1 1 200px";box.append(el("b",null,n.title||""),el("div","note",sd(n.date)+(n.body?" · "+n.body:"")));
+    const u=el("button","btn alt sm","지우기");u.type="button";u.onclick=()=>{items.splice(i,1);render()};li.append(box,u);ul.append(li)});
+  if(!items.length)ul.append(el("li","note","아직 공지가 없어요."));
+}
+
+$("#addkid").onclick=()=>{
+  const n=$("#newname").value.trim();if(!n){say("#kmsg","이름을 입력해 주세요.","no");return}
+  if(["__proto__","constructor","prototype"].includes(n)){say("#kmsg","쓸 수 없는 이름이에요.","no");return}
+  const kids=data[tab].kids=data[tab].kids||{};
+  if(Object.prototype.hasOwnProperty.call(kids,n)){say("#kmsg","같은 이름이 있어요. 뒤에 숫자를 붙여 주세요.","no");return}
+  kids[n]={log:[]};sel=n;$("#newname").value="";say("#kmsg",n+" 친구를 추가했어요.","ok");render()};
+$("#apply").onclick=()=>{
+  if(!sel){say("#amsg","먼저 친구를 골라 주세요.","no");return}
+  const c=CFG[tab],kind=document.querySelector('input[name="kind"]:checked').value,n=Math.floor(Number($("#amt").value)),date=$("#date").value;
+  if(!(n>=1)){say("#amsg","점수는 1 이상으로 적어 주세요.","no");return}
+  let reason=kind==="earn"?c.earnR:c.spendR;
+  if(c.free&&kind==="earn"){reason=$("#reason").value.trim();if(!reason){say("#amsg","이유를 적어 주세요.","no");return}}
+  if(kind==="spend"&&n>total(sel)){say("#amsg","가진 점수("+fmt(total(sel))+"점)보다 많이 쓸 수 없어요.","no");return}
+  data[tab].kids[sel].log.push({date,reason,delta:kind==="earn"?n:-n});
+  say("#amsg",sel+" 친구 "+reason+" "+(kind==="earn"?"+":"-")+fmt(n)+"점을 기록했어요.","ok");render()};
+let armed=false,t=null;
+$("#delkid").onclick=()=>{
+  if(!sel){say("#amsg","먼저 친구를 골라 주세요.","no");return}
+  const b=$("#delkid");
+  if(!armed){armed=true;b.textContent=sel+" 친구를 정말 지울까요? 한 번 더 누르세요";t=setTimeout(()=>{armed=false;b.textContent="선택한 친구 지우기"},4000);return}
+  clearTimeout(t);armed=false;b.textContent="선택한 친구 지우기";delete data[tab].kids[sel];say("#amsg",sel+" 친구를 지웠어요.","ok");sel=null;render()};
+$("#addnotice").onclick=()=>{
+  const title=$("#ntitle").value.trim(),body=$("#nbody").value.trim(),date=$("#ndate").value;
+  if(!title){say("#nmsg","제목을 적어 주세요.","no");return}
+  data.notices.items.push({date,title,body});$("#ntitle").value="";$("#nbody").value="";say("#nmsg","공지를 추가했어요.","ok");render()};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;sel=null;render()});
+$("#copy").onclick=async()=>{
+  const ta=$("#out");
+  try{await navigator.clipboard.writeText(ta.value)}catch(e){ta.select();document.execCommand("copy")}
+  $("#copy").textContent="복사했어요!";say("#cmsg","이제 'GitHub에서 열기'를 눌러 붙여 넣어 주세요.","ok")};
+</script>
+</body>
+</html>
