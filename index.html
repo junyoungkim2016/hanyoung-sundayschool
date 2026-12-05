@@ -134,6 +134,18 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
   .points{padding:0 14px 52px}
   .notebook{padding:26px 22px 30px 24px}
 }
+.finder{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.finder label{font-size:16px;color:#3b3200}
+.frow{display:flex;gap:10px;flex-wrap:wrap}
+.frow input{flex:1 1 200px;min-height:48px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);font:inherit;background:#fff;color:var(--ink)}
+.fmsg{margin:0;min-height:1.5em;color:#b83a25}
+.res{background:#fff;border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.res h3{font-size:22px}
+.res .big{font-family:var(--display);font-size:56px;line-height:1;color:var(--accent)}
+.res ul{list-style:none;margin:0;padding:0}
+.res li{display:flex;gap:12px;padding:8px 0;border-top:2px dashed var(--line);align-items:baseline}
+.res .d{color:var(--mute);font-size:16px;min-width:5.2em}.res .r{flex:1}
+.res .plus{color:var(--accent)}.res .minus{color:#b83a25}
 </style>
 </head>
 <body>
@@ -143,8 +155,7 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
     <a class="brand" href="#top">한영교회 문방구 포인트</a>
     <nav aria-label="주요 메뉴">
       <a href="#worship">예배 안내</a>
-      <a href="#points">문방구 포인트</a>
-      <a href="#talent">달란트</a>
+      <a href="#points">포인트·달란트</a>
       <a href="#notice">공지</a>
       <a href="#schedule">일정</a>
       <a href="#media">사진과 영상</a>
@@ -162,7 +173,7 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
       <div class="actions">
         <a class="btn" href="#worship">예배 안내 보기</a>
         <a class="btn light" href="#notice">이번 주 공지</a>
-        <a class="btn sun" href="#points">문방구 포인트</a>
+        <a class="btn sun" href="#points">내 포인트·달란트</a>
       </div>
     </div>
     <div class="today">
@@ -194,26 +205,23 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
   <div class="notebook">
     <div class="notebook-head">
       <div>
-        <div class="titlerow"><h2>문방구 포인트</h2></div>
+        <div class="titlerow"><h2>내 포인트·달란트 찾기</h2></div>
         <p class="lead">포인트는 일요일에만 받아요. 일요일 예배에 오면 쌓이고, 모은 포인트로 문방구에서 학용품을 골라요.</p>
-        <!-- 포인트 확인 페이지는 points 폴더에 있어요 -->
-        <a class="btn" href="points/">내 포인트 확인하기</a>
+        <p class="lead">달란트는 따로 모아서 달란트 시장에서 쓸 수 있어요.</p>
+        <form class="finder" id="finder">
+          <label for="q">이름 (정확하게 입력해 주세요)</label>
+          <div class="frow"><input id="q" type="text" maxlength="20" autocomplete="off" placeholder="예: 홍길동"><button class="btn" type="submit">찾기</button></div>
+          <p class="fmsg" id="fmsg" aria-live="polite"></p>
+        </form>
       </div>
       <svg class="pencil" width="120" height="40" viewBox="0 0 120 40" aria-hidden="true"><g transform="rotate(-8 60 20)"><rect x="6" y="12" width="78" height="16" fill="#ffc233" stroke="#3a2a00" stroke-width="2.5"/><rect x="6" y="12" width="14" height="16" fill="#e8836b" stroke="#3a2a00" stroke-width="2.5"/><path d="M84 12 L110 20 L84 28 Z" fill="#f6dcb4" stroke="#3a2a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M101 17 L110 20 L101 23 Z" fill="#3a2a00"/></g></svg>
     </div>
+    <div class="cards" id="results" style="gap:16px" hidden></div>
     <div class="cards" style="gap:16px">
       <div class="step"><span class="no">1</span><h3>모아요</h3><p>일요일 예배에 오면 포인트를 받아요.</p></div>
       <div class="step"><span class="no">2</span><h3>쌓여요</h3><p>일요일마다 포인트가 차곡차곡 쌓여요.</p></div>
       <div class="step"><span class="no">3</span><h3>바꿔요</h3><p>모은 포인트로 문방구에서 학용품을 골라요.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="sec" id="talent">
-  <div class="wrap">
-    <div class="titlerow"><h2>달란트</h2></div>
-    <p class="lead">달란트를 모으면 달란트 시장에서 쓸 수 있어요. 이름을 입력하면 내 달란트를 볼 수 있어요.</p>
-    <a class="btn" href="talent/">내 달란트 확인하기</a>
   </div>
 </section>
 
@@ -240,6 +248,43 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
 </section>
 
 </main>
+
+<script>
+(function(){
+  var D={};
+  ["points","talents"].forEach(function(k){fetch(k+".json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){D[k]=j}).catch(function(){})});
+  function sd(s){var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||"");return m?(+m[1])+"월 "+(+m[2])+"일":(s||"")}
+  function card(title,kid,empty){
+    var log=(kid.log||[]).slice().sort(function(a,b){return (b.date||"").localeCompare(a.date||"")});
+    var t=log.reduce(function(x,l){return x+(Number(l.delta)||0)},0);
+    var c=document.createElement("div");c.className="res";
+    var h=document.createElement("h3");h.textContent=title;
+    var b=document.createElement("div");b.className="big";b.textContent=t.toLocaleString("ko-KR")+"점";
+    c.append(h,b);
+    if(!log.length){var e=document.createElement("p");e.textContent=empty;c.append(e);return c}
+    var ul=document.createElement("ul");
+    log.slice(0,10).forEach(function(l){
+      var d=Number(l.delta)||0,li=document.createElement("li");
+      var a=document.createElement("span");a.className="d";a.textContent=sd(l.date);
+      var r=document.createElement("span");r.className="r";r.textContent=l.reason||"";
+      var n=document.createElement("b");n.className=d>=0?"plus":"minus";n.textContent=(d>=0?"+":"-")+Math.abs(d).toLocaleString("ko-KR");
+      li.append(a,r,n);ul.append(li)});
+    c.append(ul);return c;
+  }
+  var own=function(o,k){return o&&o.kids&&Object.prototype.hasOwnProperty.call(o.kids,k)?o.kids[k]:null};
+  document.getElementById("finder").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("q").value.trim(),msg=document.getElementById("fmsg"),box=document.getElementById("results");
+    box.hidden=true;box.textContent="";msg.textContent="";
+    if(!name){msg.textContent="이름을 입력해 주세요.";return}
+    if(!D.points&&!D.talents){msg.textContent="아직 불러오는 중이에요. 잠시 뒤에 다시 눌러 주세요.";return}
+    var p=own(D.points,name),t=own(D.talents,name);
+    if(!p&&!t){msg.textContent="찾는 이름이 없어요. 철자를 다시 확인해 주세요.";return}
+    box.append(card("문방구 포인트",p||{log:[]},"아직 기록이 없어요. 일요일에 예배에 오면 포인트가 쌓여요."),card("달란트",t||{log:[]},"아직 기록이 없어요."));
+    box.hidden=false;
+  });
+})();
+</script>
 
 <script>
 fetch("notices.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){

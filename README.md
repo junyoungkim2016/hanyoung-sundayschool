@@ -3,9 +3,8 @@
 GitHub Pages에서 열리는 정적 웹페이지입니다. 별도 서비스 없이 GitHub만 씁니다.
 
 ## 폴더 구성
-- index.html : 홈페이지 (공지는 notices.json 에서 불러옵니다)
-- points/index.html : 문방구 포인트 확인 페이지
-- talent/index.html : 달란트 확인 페이지
+- index.html : 홈페이지 하나에 공지, 포인트·달란트 확인이 모두 들어 있습니다
+- points/, talent/ : 예전 주소를 홈페이지로 보내 주는 파일
 - admin/index.html : 선생님 관리 화면 (포인트, 달란트, 공지)
 - points.json / talents.json / notices.json : 실제 기록 파일
 
