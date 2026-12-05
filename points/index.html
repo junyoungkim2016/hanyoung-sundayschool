@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한영교회 문방구 포인트 확인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5ff;--paper:#fff6c7;--card:#fff;--ink:#1f2a3a;--mute:#52606f;--line:#d8e3ee;--accent:#1f6b42;--onaccent:#fff;--sun:#ffc233;--sunink:#3a2a00;--coral:#e8836b;--bad:#b83a25;--display:"Jua","Gowun Dodum",sans-serif;--body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a2e;--paper:#2b2916;--card:#16233f;--ink:#eef3ff;--mute:#a6b6d8;--line:#2a3d6a;--accent:#5fd093;--onaccent:#0f1a2e;--sun:#ffd25e;--coral:#ff8f78;--bad:#ff8f78;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{padding:22px 0 8px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top h1{font-size:clamp(30px,6vw,44px);line-height:1.15}
+.top p{margin:6px 0 0;color:var(--mute)}
+.back{display:inline-block;margin-bottom:8px;color:var(--mute)}
+.auth{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.auth span{font-size:15px;color:var(--mute)}
+
+.paper{background:var(--paper);border-radius:24px;border-left:10px solid var(--coral);padding:26px 24px 28px 28px;margin:14px 0;display:flex;flex-direction:column;gap:14px}
+.paper h2,.card h2{font-size:28px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:16px;color:var(--mute)}
+.inp{min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row .field{flex:1 1 200px}
+.btn{min-height:48px;padding:8px 22px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:var(--onaccent);font-family:var(--display);font-size:19px}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.small{min-height:40px;padding:4px 16px;font-size:16px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.msg{margin:0;min-height:1.6em;font-size:17px}
+.msg.ok{color:var(--accent)}
+.msg.no{color:var(--bad)}
+.note{margin:0;color:var(--mute);font-size:16px}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 22px 24px;margin:14px 0;display:flex;flex-direction:column;gap:14px}
+.total{display:flex;align-items:baseline;gap:8px}
+.total .big{font-family:var(--display);font-size:clamp(52px,12vw,76px);line-height:1;color:var(--accent)}
+.total .u{font-family:var(--display);font-size:26px}
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hist li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 0;border-top:2px dashed var(--line)}
+.hist .d{color:var(--mute);font-size:16px;min-width:5.6em}
+.hist .r{flex:1 1 120px}
+.hist .a{font-family:var(--display);font-size:22px;min-width:3.2em;text-align:right}
+.hist .a.plus{color:var(--accent)}
+.hist .a.minus{color:var(--bad)}
+.empty{color:var(--mute);margin:0}
+
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.kid{width:100%;min-height:56px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-family:var(--display);font-size:21px;overflow-wrap:anywhere}
+.kid[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent) inset}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font-size:16px;color:var(--mute);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;min-height:46px;padding:4px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-family:var(--display);font-size:18px}
+.seg input:checked+span{background:var(--sun);border-color:var(--sun);color:var(--sunink)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.sub{font-size:21px;font-family:var(--display)}
+.sep{border:0;border-top:2px dashed var(--line);margin:4px 0;width:100%}
+.mini{min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:16px}
+footer{padding:20px 0 48px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="../">← 홈페이지로</a>
+    <div class="toprow">
+      <div>
+        <h1>한영교회 문방구 포인트</h1>
+        <p>포인트는 일요일에만 받아요. 이름을 입력하면 내 포인트를 볼 수 있어요.</p>
+      </div>
+      <div class="auth">
+        <span id="who"></span>
+        <button class="btn alt small" id="login" type="button">선생님 로그인</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="paper" aria-labelledby="h-find">
+    <h2 id="h-find">내 포인트 찾기</h2>
+    <div class="row">
+      <div class="field">
+        <label for="q">이름 (정확하게 입력해 주세요)</label>
+        <input class="inp" id="q" type="text" maxlength="20" autocomplete="off" placeholder="예: 홍길동">
+      </div>
+      <button class="btn" id="find" type="button">찾기</button>
+    </div>
+    <p class="msg" id="findmsg" aria-live="polite"></p>
+  </section>
+
+  <section class="paper" id="kidsbox" hidden aria-labelledby="h-kids">
+    <h2 id="h-kids">전체 친구 (선생님만 볼 수 있어요)</h2>
+    <ul class="kids" id="list"></ul>
+    <p class="empty" id="kidsstatus"></p>
+  </section>
+
+  <section class="card" id="detail" hidden aria-live="polite"></section>
+
+  <section class="card" id="teacher" hidden aria-labelledby="h-teacher">
+    <h2 id="h-teacher">선생님 메뉴</h2>
+    <div class="row">
+      <div class="field">
+        <label for="newname">새 친구 이름</label>
+        <input class="inp" id="newname" type="text" maxlength="20" autocomplete="off">
+      </div>
+      <button class="btn alt" id="addkid" type="button">친구 추가</button>
+    </div>
+    <p class="note">이름은 이름만 적어 주세요. 부모님은 이 이름을 정확히 입력해야 포인트를 볼 수 있어요. 같은 이름이 있으면 뒤에 숫자를 붙여 구분해 주세요.</p>
+    <p class="msg" id="addmsg" aria-live="polite"></p>
+    <hr class="sep">
+    <p class="sub" id="selname">위에서 친구를 먼저 골라 주세요.</p>
+    <fieldset>
+      <legend>무엇 때문인가요?</legend>
+      <div class="seg" id="reasons">
+        <label><input type="radio" name="reason" value="출석" data-kind="earn" checked><span>출석</span></label>
+        <label><input type="radio" name="reason" value="문방구 사용" data-kind="spend"><span>문방구에서 사용</span></label>
+      </div>
+    </fieldset>
+    <div class="row">
+      <div class="field">
+        <label for="date">날짜 (일요일만)</label>
+        <select class="inp" id="date"></select>
+      </div>
+      <div class="field">
+        <label for="amt">포인트</label>
+        <input class="inp" id="amt" type="number" min="1" step="1" value="1" inputmode="numeric">
+      </div>
+      <button class="btn" id="apply" type="button">기록하기</button>
+    </div>
+    <p class="msg" id="applymsg" aria-live="polite"></p>
+    <hr class="sep">
+    <div class="row">
+      <button class="btn alt small" id="delkid" type="button">선택한 친구 지우기</button>
+    </div>
+    <p class="msg" id="delmsg" aria-live="polite"></p>
+  </section>
+
+</main>
+
+<footer><div class="wrap">포인트는 일요일에만 받을 수 있어요. 모은 포인트는 문방구에서 학용품으로 바꿔요.</div></footer>
+
+<script type="module">
+import {firebaseConfig} from "./firebase-config.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,addDoc,deleteDoc,collection,getDocs,onSnapshot,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $=s=>document.querySelector(s);
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  for(const k in props||{}){const v=props[k];
+    if(k==="class")e.className=v;
+    else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v);
+  }
+  kids.flat().forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(String(c)))});
+  return e;
+}
+const fmt=n=>Number(n).toLocaleString("ko-KR");
+function shortDate(s){const m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||"");return m?(+m[1])+"월 "+(+m[2])+"일":""}
+function say(sel,text,cls){const m=$(sel);m.textContent=text;m.className="msg "+(cls||"")}
+
+/* 날짜 목록: 올해 1월부터 12월까지 일요일만 */
+(function(){
+  const s=$("#date"),now=new Date();now.setHours(0,0,0,0);
+  const y=now.getFullYear(),d=new Date(y,0,1);let latest=null,grp=null,gm=-1;
+  d.setDate(1+(7-d.getDay())%7);
+  for(;d.getFullYear()===y;d.setDate(d.getDate()+7)){
+    const m=d.getMonth()+1,dd=d.getDate();
+    if(m!==gm){gm=m;grp=document.createElement("optgroup");grp.label=y+"년 "+m+"월";s.append(grp)}
+    const o=document.createElement("option");
+    o.value=y+"-"+String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
+    o.textContent=m+"월 "+dd+"일 (일)";grp.append(o);
+    if(d<=now)latest=o;
+  }
+  if(latest)latest.selected=true;
+})();
+
+/* 설정이 비어 있으면 안내만 보여 줍니다 */
+if(!firebaseConfig||!firebaseConfig.apiKey||firebaseConfig.apiKey.startsWith("여기에")){
+  say("#findmsg","아직 저장 서비스(Firebase)가 연결되지 않았어요. firebase-config.js에 설정값을 넣어 주세요.","no");
+  $("#find").disabled=true;$("#login").disabled=true;
+} else {
+  start();
+}
+
+function start(){
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+  let teacher=false,kids=[],sel=null,logs=[],unsubKids=null,unsubLogs=null;
+
+  const total=()=>logs.reduce((t,l)=>t+(Number(l.delta)||0),0);
+
+  function renderList(){
+    const ul=$("#list");ul.textContent="";
+    kids.slice().sort((a,b)=>a.localeCompare(b,"ko")).forEach(n=>{
+      ul.append(h("li",null,h("button",{class:"kid",type:"button","aria-pressed":String(sel===n),onclick:()=>select(n)},n)));
+    });
+    $("#kidsstatus").textContent=kids.length?"":"아직 등록된 친구가 없어요. 아래에서 추가해 주세요.";
+  }
+  function renderDetail(){
+    const box=$("#detail");
+    if(!sel){box.hidden=true;box.textContent="";return}
+    box.hidden=false;box.textContent="";
+    box.append(h("h2",null,sel+" 친구의 포인트"));
+    box.append(h("div",{class:"total"},h("span",{class:"big"},fmt(total())),h("span",{class:"u"},"점")));
+    const mine=logs.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(Number(b.ts)||0)-(Number(a.ts)||0));
+    if(!mine.length){box.append(h("p",{class:"empty"},"아직 기록이 없어요. 일요일에 예배에 오면 포인트가 쌓여요."));return}
+    const ul=h("ul",{class:"hist","aria-label":"포인트 기록"});
+    mine.slice(0,30).forEach(l=>{
+      const d=Number(l.delta)||0;
+      const li=h("li",null,h("span",{class:"d"},shortDate(l.date)),h("span",{class:"r"},l.reason||""),h("span",{class:"a "+(d>=0?"plus":"minus")},(d>=0?"+":"-")+fmt(Math.abs(d))));
+      if(teacher)li.append(h("button",{class:"mini",type:"button","aria-label":shortDate(l.date)+" "+(l.reason||"")+" 기록 취소",onclick:()=>undo(l.id)},"기록 취소"));
+      ul.append(li);
+    });
+    box.append(ul);
+    if(mine.length>30)box.append(h("p",{class:"note"},"최근 30개만 보여요."));
+  }
+  function renderTeacher(){
+    $("#teacher").hidden=!teacher;
+    $("#kidsbox").hidden=!teacher;
+    $("#selname").textContent=sel?"선택한 친구: "+sel+" ("+fmt(total())+"점)":"위에서 친구를 먼저 골라 주세요.";
+  }
+  function renderAll(){renderList();renderDetail();renderTeacher()}
+
+  function select(name){
+    if(unsubLogs){unsubLogs();unsubLogs=null}
+    sel=name;logs=[];renderAll();
+    unsubLogs=onSnapshot(collection(db,"kids",name,"log"),snap=>{
+      logs=snap.docs.map(d=>Object.assign({id:d.id},d.data()));renderAll();
+    },()=>{say("#findmsg","포인트를 불러오지 못했어요. 잠시 뒤에 다시 해 주세요.","no")});
+  }
+
+  async function find(){
+    const name=$("#q").value.trim();
+    if(!name){say("#findmsg","이름을 입력해 주세요.","no");return}
+    if(name.includes("/")){say("#findmsg","이름에 / 는 쓸 수 없어요.","no");return}
+    say("#findmsg","찾는 중이에요...","");
+    try{
+      const snap=await getDoc(doc(db,"kids",name));
+      if(!snap.exists()){say("#findmsg","찾는 이름이 없어요. 철자를 다시 확인해 주세요.","no");return}
+      say("#findmsg","","");select(name);
+    }catch(e){say("#findmsg","찾지 못했어요. 인터넷 연결을 확인해 주세요.","no")}
+  }
+
+  async function addKid(){
+    const name=$("#newname").value.trim();
+    if(!name){say("#addmsg","이름을 입력해 주세요.","no");return}
+    if(name.includes("/")||name==="."||name===".."){say("#addmsg","이 이름은 쓸 수 없어요. 다른 이름으로 적어 주세요.","no");return}
+    if(kids.includes(name)){say("#addmsg","같은 이름이 이미 있어요. 뒤에 숫자를 붙여 구분해 주세요.","no");return}
+    try{
+      await setDoc(doc(db,"kids",name),{name:name,createdAt:serverTimestamp()});
+      $("#newname").value="";say("#addmsg",name+" 친구를 추가했어요.","ok");select(name);
+    }catch(e){say("#addmsg","저장하지 못했어요. 선생님 계정으로 로그인했는지 확인해 주세요.","no")}
+  }
+
+  async function apply(){
+    if(!sel){say("#applymsg","먼저 위에서 친구를 골라 주세요.","no");return}
+    const r=document.querySelector('input[name="reason"]:checked'),kind=r.dataset.kind,date=$("#date").value,n=Math.floor(Number($("#amt").value));
+    if(!date){say("#applymsg","날짜를 골라 주세요.","no");return}
+    if(!(n>=1)){say("#applymsg","포인트는 1 이상의 숫자로 적어 주세요.","no");return}
+    if(kind==="spend"&&n>total()){say("#applymsg","가진 포인트("+fmt(total())+"점)보다 많이 쓸 수 없어요.","no");return}
+    const btn=$("#apply");btn.disabled=true;
+    try{
+      await addDoc(collection(db,"kids",sel,"log"),{delta:kind==="earn"?n:-n,reason:r.value,date:date,ts:Date.now()});
+      say("#applymsg",sel+" 친구에게 "+r.value+" "+(kind==="earn"?"+":"-")+fmt(n)+"점을 기록했어요.","ok");
+    }catch(e){say("#applymsg","저장하지 못했어요. 선생님 계정으로 로그인했는지 확인해 주세요.","no")}
+    btn.disabled=false;
+  }
+
+  async function undo(id){
+    try{await deleteDoc(doc(db,"kids",sel,"log",id));say("#applymsg","기록을 취소했어요.","ok")}
+    catch(e){say("#applymsg","취소하지 못했어요.","no")}
+  }
+
+  let armed=false,armTimer=null;
+  async function delKid(){
+    if(!sel){say("#delmsg","먼저 위에서 친구를 골라 주세요.","no");return}
+    if(!armed){
+      armed=true;$("#delkid").textContent=sel+" 친구를 정말 지울까요? 한 번 더 누르세요";
+      armTimer=setTimeout(()=>{armed=false;$("#delkid").textContent="선택한 친구 지우기"},4000);return;
+    }
+    clearTimeout(armTimer);armed=false;$("#delkid").textContent="선택한 친구 지우기";
+    const name=sel;
+    try{
+      const snap=await getDocs(collection(db,"kids",name,"log"));
+      const batch=writeBatch(db);
+      snap.docs.forEach(d=>batch.delete(d.ref));
+      batch.delete(doc(db,"kids",name));
+      await batch.commit();
+      if(unsubLogs){unsubLogs();unsubLogs=null}
+      sel=null;logs=[];renderAll();say("#delmsg",name+" 친구를 지웠어요.","ok");
+    }catch(e){say("#delmsg","지우지 못했어요.","no")}
+  }
+
+  $("#find").addEventListener("click",find);
+  $("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();find()}});
+  $("#addkid").addEventListener("click",addKid);
+  $("#newname").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addKid()}});
+  $("#apply").addEventListener("click",apply);
+  $("#delkid").addEventListener("click",delKid);
+
+  $("#login").addEventListener("click",async()=>{
+    if(auth.currentUser){await signOut(auth);return}
+    try{await signInWithPopup(auth,new GoogleAuthProvider())}
+    catch(e){say("#findmsg","로그인하지 못했어요. 팝업 차단을 풀고 다시 눌러 주세요.","no")}
+  });
+
+  onAuthStateChanged(auth,user=>{
+    if(unsubKids){unsubKids();unsubKids=null}
+    teacher=false;kids=[];
+    $("#login").textContent=user?"로그아웃":"선생님 로그인";
+    $("#who").textContent=user?(user.email||""):"";
+    renderAll();
+    if(!user)return;
+    /* 전체 목록을 읽을 수 있으면 선생님으로 등록된 계정입니다 */
+    unsubKids=onSnapshot(collection(db,"kids"),snap=>{
+      teacher=true;kids=snap.docs.map(d=>d.id);renderAll();
+    },()=>{
+      teacher=false;renderAll();
+      say("#findmsg","이 구글 계정은 선생님으로 등록되어 있지 않아요. 등록된 계정으로 다시 로그인해 주세요.","no");
+    });
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 선생님으로 등록할 구글 이메일을 아래 목록에 넣으세요. (작은따옴표로 감싸고, 쉼표로 구분)
+    function isTeacher() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['선생님1@gmail.com', '선생님2@gmail.com'];
+    }
+
+    match /kids/{kid} {
+      // 이름을 정확히 아는 사람만 한 명씩 볼 수 있고, 전체 목록은 선생님만 볼 수 있습니다.
+      allow get: if true;
+      allow list: if isTeacher();
+      allow create, update, delete: if isTeacher();
+
+      match /log/{entry} {
+        allow read: if true;
+        allow create, update, delete: if isTeacher();
+      }
+    }
+  }
+}
