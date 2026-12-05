@@ -206,7 +206,7 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
     <div class="notebook-head">
       <div>
         <div class="titlerow"><h2>내 포인트·달란트 찾기</h2></div>
-        <p class="lead">포인트는 일요일에만 받아요. 일요일 예배에 오면 쌓이고, 모은 포인트로 문방구에서 학용품을 골라요.</p>
+        <p class="lead">포인트는 일요일에만 받아요. 한영교회 주일학교에 오면 쌓이고, 모은 포인트로 문방구에서 학용품을 골라요.</p>
         <p class="lead">달란트는 따로 모아서 달란트 시장에서 쓸 수 있어요.</p>
         <form class="finder" id="finder">
           <label for="q">이름 (정확하게 입력해 주세요)</label>
@@ -280,7 +280,7 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
     if(!D.points&&!D.talents){msg.textContent="아직 불러오는 중이에요. 잠시 뒤에 다시 눌러 주세요.";return}
     var p=own(D.points,name),t=own(D.talents,name);
     if(!p&&!t){msg.textContent="찾는 이름이 없어요. 철자를 다시 확인해 주세요.";return}
-    box.append(card("문방구 포인트",p||{log:[]},"아직 기록이 없어요. 일요일에 예배에 오면 포인트가 쌓여요."),card("달란트",t||{log:[]},"아직 기록이 없어요."));
+    box.append(card("문방구 포인트",p||{log:[]},"아직 기록이 없어요. 한영교회 주일학교에 오면 포인트가 쌓여요."),card("달란트",t||{log:[]},"아직 기록이 없어요."));
     box.hidden=false;
   });
 })();
