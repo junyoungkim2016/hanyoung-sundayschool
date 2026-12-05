@@ -168,8 +168,6 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
       <h2>이번 주일</h2>
       <div class="kv"><small>예배 시간</small><span>주일 오전 9시 30분</span></div>
       <div class="kv"><small>장소</small><span>KICS 서초 캠퍼스 6층 예배당</span></div>
-      <div class="kv"><small>이번 주 말씀</small><span>[성경 본문]</span></div>
-      <div class="verse">이번 주 암송 구절: [암송 구절]</div>
     </div>
   </div>
 </section>
@@ -195,7 +193,7 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
   <div class="notebook">
     <div class="notebook-head">
       <div>
-        <div class="titlerow"><h2>문방구 포인트</h2><span class="sample">예시 문구예요. 우리 교회 방법에 맞게 고쳐 쓰세요.</span></div>
+        <div class="titlerow"><h2>문방구 포인트</h2></div>
         <p class="lead">포인트는 일요일에만 받아요. 일요일 예배에 오면 쌓이고, 모은 포인트로 문방구에서 학용품을 골라요.</p>
         <!-- 포인트 확인 페이지는 points 폴더에 있어요 -->
         <a class="btn" href="points/">내 포인트 확인하기</a>
@@ -203,51 +201,31 @@ footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
       <svg class="pencil" width="120" height="40" viewBox="0 0 120 40" aria-hidden="true"><g transform="rotate(-8 60 20)"><rect x="6" y="12" width="78" height="16" fill="#ffc233" stroke="#3a2a00" stroke-width="2.5"/><rect x="6" y="12" width="14" height="16" fill="#e8836b" stroke="#3a2a00" stroke-width="2.5"/><path d="M84 12 L110 20 L84 28 Z" fill="#f6dcb4" stroke="#3a2a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M101 17 L110 20 L101 23 Z" fill="#3a2a00"/></g></svg>
     </div>
     <div class="cards" style="gap:16px">
-      <div class="step"><span class="no">1</span><h3>모아요</h3><p>일요일 예배에 오면 [출석 포인트]점을 받아요.</p></div>
+      <div class="step"><span class="no">1</span><h3>모아요</h3><p>일요일 예배에 오면 포인트를 받아요.</p></div>
       <div class="step"><span class="no">2</span><h3>쌓여요</h3><p>일요일마다 포인트가 차곡차곡 쌓여요.</p></div>
-      <div class="step"><span class="no">3</span><h3>바꿔요</h3><p>모은 포인트로 문방구에서 [학용품]을 골라요.</p></div>
+      <div class="step"><span class="no">3</span><h3>바꿔요</h3><p>모은 포인트로 문방구에서 학용품을 골라요.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec notice" id="notice">
   <div class="wrap">
-    <div class="titlerow"><h2>공지</h2><span class="sample">예시 문구예요. 직접 고쳐서 쓰세요.</span></div>
-    <div class="list">
-      <article class="item"><span class="date">[월.일]</span><div><h3>이번 주 암송 구절을 안내해요</h3><p>[암송 구절]을 가정에서 함께 읽고 외워 보세요.</p></div></article>
-      <article class="item"><span class="date">[월.일]</span><div><h3>성탄 발표회 준비 모임</h3><p>[장소]에서 [시간]에 모여요. 율동복은 [준비물]을 챙겨 주세요.</p></div></article>
-      <article class="item"><span class="date">[월.일]</span><div><h3>겨울 성경학교 신청을 받아요</h3><p>[신청 방법]으로 [마감일]까지 신청해 주세요.</p></div></article>
-    </div>
+    <div class="titlerow"><h2>공지</h2></div>
+    <p class="lead">새 소식이 생기면 여기에 올릴게요.</p>
   </div>
 </section>
 
 <section class="sec" id="schedule">
   <div class="wrap">
-    <div class="titlerow"><h2>일정</h2><span class="sample">[월] 예시 일정이에요.</span></div>
-    <div class="cards">
-      <div class="event"><div class="badge"><small>[월]</small><b>[일]</b></div><div><h3>성탄 발표회</h3><p>[시간] · [장소]</p></div></div>
-      <div class="event"><div class="badge"><small>[월]</small><b>[일]</b></div><div><h3>겨울 성경학교</h3><p>[시간] · [장소]</p></div></div>
-      <div class="event"><div class="badge"><small>[월]</small><b>[일]</b></div><div><h3>교사 기도회</h3><p>[시간] · [장소]</p></div></div>
-    </div>
+    <div class="titlerow"><h2>일정</h2></div>
+    <p class="lead">일정이 정해지면 여기에 알려 드릴게요.</p>
   </div>
 </section>
 
 <section class="sec media" id="media">
   <div class="wrap">
     <h2>사진과 영상</h2>
-    <!-- 사진을 넣으려면 아래 div를 <img src="photos/파일이름.jpg" alt="설명"> 으로 바꾸세요 -->
-    <div class="photos">
-      <div class="ph a">[활동 사진 1]</div>
-      <div class="ph b">[활동 사진 2]</div>
-      <div class="ph c">[활동 사진 3]</div>
-    </div>
-    <div class="video">
-      <div>
-        <h3>주일학교 영상</h3>
-        <p>찬양 영상과 예배 모습을 유튜브에서 볼 수 있어요. 채널 주소: [유튜브 채널 주소]</p>
-      </div>
-      <a class="btn" href="https://www.youtube.com/">유튜브에서 보기</a>
-    </div>
+    <p class="lead">사진과 영상은 곧 올라와요.</p>
   </div>
 </section>
 
