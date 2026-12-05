@@ -4,307 +4,261 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한영교회 문방구 포인트</title>
+<meta name="description" content="한영교회 문방구 포인트: 예배 안내, 포인트 안내, 공지와 일정">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <style>
-/* 레이아웃: 위에서 아래로 이름 찾기, 선택한 친구의 기록, 선생님 입력창. 노트지 느낌의 노란 종이가 주인공 */
-:root{--bg:#eef5ff;--paper:#fff6c7;--card:#fff;--ink:#1f2a3a;--mute:#52606f;--line:#d8e3ee;--rule:#e3d48a;--accent:#1f6b42;--onaccent:#fff;--sun:#ffc233;--sunink:#3a2a00;--coral:#e8836b;--bad:#b83a25;--display:"Jua","Gowun Dodum",sans-serif;--body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2e;--paper:#2b2916;--card:#16233f;--ink:#eef3ff;--mute:#a6b6d8;--line:#2a3d6a;--rule:#5c5524;--accent:#5fd093;--onaccent:#0f1a2e;--sun:#ffd25e;--coral:#ff8f78;--bad:#ff8f78;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1a2e;--paper:#2b2916;--card:#16233f;--ink:#eef3ff;--mute:#a6b6d8;--line:#2a3d6a;--rule:#5c5524;--accent:#5fd093;--onaccent:#0f1a2e;--sun:#ffd25e;--coral:#ff8f78;--bad:#ff8f78;color-scheme:dark}
+/* 색과 글꼴은 여기서 바꿀 수 있어요 */
+:root{
+  --accent:#1f6b42;      /* 주 버튼과 강조 글자 */
+  --ink:#1f2a3a;         /* 기본 글자색 */
+  --mute:#52606f;        /* 보조 글자색 */
+  --line:#d8e3ee;        /* 테두리 */
+  --sky:#e8f4ff;        /* 소개와 사진 구역 배경 */
+  --mist:#f3f8fc;       /* 공지 구역 배경 */
+  --sun:#ffc233;         /* 노란 포인트 색 */
+  --sunink:#3a2a00;      /* 노란 바탕 위 글자색 */
+  --display:"Jua","Gowun Dodum",sans-serif;
+  --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
+p{margin:0}
+a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
-.wrap{max-width:860px;margin:0 auto;padding:0 18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1100px;margin:0 auto}
+section{scroll-margin-top:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--display);font-size:19px;border:2px solid var(--accent)}
+.btn.light{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn.sun{background:var(--sun);color:var(--sunink);border-color:var(--sun)}
+
+/* 맨 위 */
+.topbar{border-bottom:2px solid #e3ecf5}
+.topbar .wrap{padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+.brand{font-family:var(--display);font-size:24px;color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+
+/* 소개 */
+.hero{background:var(--sky);padding:72px 24px 64px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.hero h1{font-size:54px;line-height:1.2}
+.hero-text p{max-width:30em;color:#3b4a5e}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.today{flex:1 1 320px;min-width:0;background:#fff;border-radius:24px;padding:28px;border:2px solid #cfe2f3;box-shadow:0 10px 0 -6px #cfe2f3;display:flex;flex-direction:column;gap:14px}
+.today h2{font-size:26px}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kv small{font-size:15px;color:var(--mute)}
+.kv span{font-size:20px}
+.verse{background:var(--sun);color:var(--sunink);border-radius:14px;padding:12px 16px;font-size:16px}
+
+/* 공통 구역 */
+.sec{padding:72px 24px 64px}
+.sec .wrap{display:flex;flex-direction:column;gap:28px}
+.sec h2{font-size:38px}
+.sec .lead{color:var(--mute)}
+.sample{color:var(--mute);font-size:16px}
+.titlerow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.cards{display:flex;flex-wrap:wrap;gap:18px}
+
+/* 예배 안내 */
+.info{flex:1 1 280px;min-width:0;border:2px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.info small{font-size:15px;color:var(--mute)}
+.info h3{font-size:26px;color:var(--accent)}
+.welcome{background:var(--mist);border-radius:20px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.welcome h3{font-size:22px}
+.welcome p{color:#3b4a5e}
+
+/* 문방구 포인트 */
+.points{padding:0 24px 72px}
+.notebook{max-width:1100px;margin:0 auto;background:#fff6c7;border-radius:24px;border-left:10px solid #e8836b;padding:36px 36px 40px 40px;display:flex;flex-direction:column;gap:24px}
+.notebook-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.notebook-head>div{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.notebook h2{font-size:38px}
+.notebook .sample{color:#5a4a00}
+.notebook .lead{color:#3b3200}
+.notebook .btn{align-self:flex-start;margin-top:6px}
+.pencil{flex:none}
+.step{flex:1 1 260px;min-width:0;background:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 -3px #e3d48a}
+.step .no{width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--sunink);display:inline-flex;align-items:center;justify-content:center;font-family:var(--display);font-size:21px}
+.step h3{font-size:24px}
+.step p{color:#3b4a5e}
+
+/* 공지 */
+.notice{background:var(--mist)}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{background:#fff;border-radius:18px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.item .date{font-family:var(--display);color:var(--accent);font-size:19px;min-width:5.5em}
+.item div{flex:1 1 320px;min-width:0}
+.item h3{font-size:21px}
+.item p{margin-top:2px;color:var(--mute)}
+
+/* 일정 */
+.event{flex:1 1 240px;min-width:0;display:flex;gap:16px;align-items:center;border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+.badge{width:68px;flex:none;text-align:center;background:var(--sun);color:var(--sunink);border-radius:14px;padding:8px 0;font-family:var(--display);line-height:1.2}
+.badge b{display:block;font-weight:400;font-size:26px}
+.badge small{display:block;font-size:15px}
+.event h3{font-size:21px}
+.event p{color:var(--mute);font-size:16px}
+
+/* 사진과 영상 */
+.media{background:var(--sky)}
+.photos{display:flex;flex-wrap:wrap;gap:14px}
+.ph{flex:1 1 300px;min-width:0;height:200px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#2f4258}
+.ph.a{background:#cfe2f3}.ph.b{background:#d7ecd9}.ph.c{background:#ffe7a8}
+.video{background:#fff;border-radius:22px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.video>div{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.video h3{font-size:26px}
+.video p{color:var(--mute)}
+
+/* 맨 아래 */
+footer{background:var(--ink);color:#e6edf5;padding:44px 24px 48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer .name{font-family:var(--display);font-size:24px;display:block}
+footer .tag{color:#b9c6d6;font-size:16px;display:block}
+footer .info-lines{display:flex;flex-direction:column;gap:2px;font-size:16px}
+
+@media (max-width:640px){
+  .hero{padding:44px 20px 44px}
+  .hero h1{font-size:38px}
+  .sec{padding:52px 20px 48px}
+  .sec h2,.notebook h2{font-size:32px}
+  .points{padding:0 14px 52px}
+  .notebook{padding:26px 22px 30px 24px}
+}
 </style>
 </head>
 <body>
 
-<style>
-.top{padding:22px 0 8px}
-.top h1{font-size:clamp(30px,6vw,44px);line-height:1.15}
-.top p{margin:6px 0 0;color:var(--mute)}
-.pencil{width:96px;height:32px;flex:none}
-.toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-</style>
-<header class="top">
+<header class="topbar">
   <div class="wrap">
-    <div class="toprow">
-      <div>
-        <h1>한영교회 문방구 포인트</h1>
-        <p>포인트는 일요일에만 받아요. 이름을 찾으면 내 포인트를 볼 수 있어요.</p>
-      </div>
-      <svg class="pencil" viewBox="0 0 120 40" aria-hidden="true"><g transform="rotate(-8 60 20)"><rect x="6" y="12" width="78" height="16" fill="#ffc233" stroke="#3a2a00" stroke-width="2.5"/><rect x="6" y="12" width="14" height="16" fill="#e8836b" stroke="#3a2a00" stroke-width="2.5"/><path d="M84 12L110 20L84 28Z" fill="#f6dcb4" stroke="#3a2a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M101 17L110 20L101 23Z" fill="#3a2a00"/></g></svg>
-    </div>
+    <a class="brand" href="#top">한영교회 문방구 포인트</a>
+    <nav aria-label="주요 메뉴">
+      <a href="#worship">예배 안내</a>
+      <a href="#points">문방구 포인트</a>
+      <a href="#notice">공지</a>
+      <a href="#schedule">일정</a>
+      <a href="#media">사진과 영상</a>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
-<style>
-.paper{background:var(--paper);border-radius:24px;border-left:10px solid var(--coral);padding:26px 24px 28px 28px;margin:14px 0;display:flex;flex-direction:column;gap:14px}
-.paper h2{font-size:28px}
-.field{display:flex;flex-direction:column;gap:4px}
-.field label,.lbl{font-size:16px;color:var(--mute)}
-.inp{min-height:48px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);width:100%}
-.inp:focus-visible{border-color:var(--accent)}
-.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.kid{width:100%;min-height:72px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;gap:0}
-.kid:hover{border-color:var(--accent)}
-.kid[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent) inset}
-.kid .n{font-family:var(--display);font-size:21px;line-height:1.3;overflow-wrap:anywhere}
-.kid .p{color:var(--mute);font-size:16px}
-.empty{color:var(--mute);margin:0}
-.note{margin:0;color:var(--mute);font-size:16px}
-</style>
-<section class="paper" aria-labelledby="h-find">
-  <h2 id="h-find">내 포인트 찾기</h2>
-  <div class="field">
-    <label for="q">이름</label>
-    <input class="inp" id="q" type="search" autocomplete="off" placeholder="이름을 입력해 보세요">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>예수님과 함께<br>자라는 우리 주일학교</h1>
+      <p>한영교회 주일학교는 아이들이 말씀을 듣고, 찬양하고, 친구와 함께 믿음을 키워 가는 곳이에요. 처음 오는 친구도 언제든 환영해요.</p>
+      <div class="actions">
+        <a class="btn" href="#worship">예배 안내 보기</a>
+        <a class="btn light" href="#notice">이번 주 공지</a>
+        <a class="btn sun" href="#points">문방구 포인트</a>
+      </div>
+    </div>
+    <div class="today">
+      <h2>이번 주일</h2>
+      <div class="kv"><small>예배 시간</small><span>주일 오전 9시 30분</span></div>
+      <div class="kv"><small>장소</small><span>KICS 서초 캠퍼스 6층 예배당</span></div>
+      <div class="kv"><small>이번 주 말씀</small><span>[성경 본문]</span></div>
+      <div class="verse">이번 주 암송 구절: [암송 구절]</div>
+    </div>
   </div>
-  <ul class="kids" id="list" aria-label="친구 목록"></ul>
-  <p class="empty" id="status" aria-live="polite">불러오는 중이에요.</p>
 </section>
 
-<style>
-.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 22px 24px;margin:14px 0;display:flex;flex-direction:column;gap:14px}
-.card h2{font-size:28px}
-.total{display:flex;align-items:baseline;gap:8px}
-.total .big{font-family:var(--display);font-size:clamp(52px,12vw,76px);line-height:1;color:var(--accent)}
-.total .u{font-family:var(--display);font-size:26px}
-.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.hist li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 0;border-top:2px dashed var(--line)}
-.hist .d{color:var(--mute);font-size:16px;min-width:5.6em}
-.hist .r{flex:1 1 120px}
-.hist .a{font-family:var(--display);font-size:22px;min-width:3.2em;text-align:right}
-.hist .a.plus{color:var(--accent)}
-.hist .a.minus{color:var(--bad)}
-.mini{min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:16px}
-.mini:hover{border-color:var(--bad)}
-</style>
-<section class="card" id="detail" hidden aria-live="polite"></section>
-
-<style>
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
-.row .field{flex:1 1 200px}
-.btn{min-height:48px;padding:8px 22px;border-radius:999px;border:2px solid var(--accent);background:var(--accent);color:var(--onaccent);font-family:var(--display);font-size:19px}
-.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-legend{padding:0;font-size:16px;color:var(--mute);margin-bottom:6px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.seg label{position:relative}
-.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:inline-flex;align-items:center;min-height:46px;padding:4px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-family:var(--display);font-size:18px}
-.seg input:checked+span{background:var(--sun);border-color:var(--sun);color:var(--sunink)}
-.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
-.msg{margin:0;min-height:1.6em;font-size:17px}
-.msg.ok{color:var(--accent)}
-.msg.no{color:var(--bad)}
-.sub{font-size:21px;font-family:var(--display)}
-.sep{border:0;border-top:2px dashed var(--line);margin:4px 0;width:100%}
-</style>
-<section class="card" id="teacher" hidden aria-labelledby="h-teacher">
-  <h2 id="h-teacher">선생님 메뉴</h2>
-  <p class="note">이름은 이름만 적어 주세요. 이 페이지를 볼 수 있는 사람은 모두 이름과 포인트를 볼 수 있어요.</p>
-
-  <div class="row">
-    <div class="field">
-      <label for="newname">새 친구 이름</label>
-      <input class="inp" id="newname" type="text" maxlength="20" autocomplete="off">
+<section class="sec" id="worship">
+  <div class="wrap">
+    <div>
+      <h2>예배 안내</h2>
+      <p class="lead">부서를 나누지 않고 모두 함께 예배드려요.</p>
     </div>
-    <button class="btn alt" id="addkid" type="button">친구 추가</button>
+    <div class="cards">
+      <div class="info"><small>시간</small><h3>주일 오전 9시 30분</h3></div>
+      <div class="info"><small>장소</small><h3>KICS 서초 캠퍼스 6층 예배당</h3></div>
+    </div>
+    <div class="welcome">
+      <h3>처음 오는 친구와 부모님께</h3>
+      <p>예배 시간에 맞춰 KICS 서초 캠퍼스 6층 예배당으로 오세요. 처음 와도 괜찮아요. 모두 함께 예배드려요.</p>
+    </div>
   </div>
-  <p class="msg" id="addmsg" aria-live="polite"></p>
+</section>
 
-  <hr class="sep">
-
-  <p class="sub" id="selname">위에서 친구를 먼저 골라 주세요.</p>
-  <fieldset>
-    <legend>무엇 때문인가요?</legend>
-    <div class="seg" id="reasons">
-      <label><input type="radio" name="reason" value="출석" data-kind="earn" checked><span>출석</span></label>
-      <label><input type="radio" name="reason" value="문방구 교환" data-kind="spend"><span>문방구에서 사용</span></label>
+<section class="points" id="points">
+  <div class="notebook">
+    <div class="notebook-head">
+      <div>
+        <div class="titlerow"><h2>문방구 포인트</h2><span class="sample">예시 문구예요. 우리 교회 방법에 맞게 고쳐 쓰세요.</span></div>
+        <p class="lead">포인트는 일요일에만 받아요. 일요일 예배에 오면 쌓이고, 모은 포인트로 문방구에서 학용품을 골라요.</p>
+        <!-- 포인트 확인 페이지는 points 폴더에 있어요 -->
+        <a class="btn" href="points/">내 포인트 확인하기</a>
+      </div>
+      <svg class="pencil" width="120" height="40" viewBox="0 0 120 40" aria-hidden="true"><g transform="rotate(-8 60 20)"><rect x="6" y="12" width="78" height="16" fill="#ffc233" stroke="#3a2a00" stroke-width="2.5"/><rect x="6" y="12" width="14" height="16" fill="#e8836b" stroke="#3a2a00" stroke-width="2.5"/><path d="M84 12 L110 20 L84 28 Z" fill="#f6dcb4" stroke="#3a2a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M101 17 L110 20 L101 23 Z" fill="#3a2a00"/></g></svg>
     </div>
-  </fieldset>
-  <div class="row">
-    <div class="field">
-      <label for="date">날짜</label>
-      <select class="inp" id="date"></select>
+    <div class="cards" style="gap:16px">
+      <div class="step"><span class="no">1</span><h3>모아요</h3><p>일요일 예배에 오면 [출석 포인트]점을 받아요.</p></div>
+      <div class="step"><span class="no">2</span><h3>쌓여요</h3><p>일요일마다 포인트가 차곡차곡 쌓여요.</p></div>
+      <div class="step"><span class="no">3</span><h3>바꿔요</h3><p>모은 포인트로 문방구에서 [학용품]을 골라요.</p></div>
     </div>
-    <div class="field">
-      <label for="amt">포인트</label>
-      <input class="inp" id="amt" type="number" min="1" step="1" value="1" inputmode="numeric">
-    </div>
-    <button class="btn" id="apply" type="button">기록하기</button>
   </div>
-  <p class="note" id="dayhint"></p>
-  <p class="msg" id="applymsg" aria-live="polite"></p>
+</section>
+
+<section class="sec notice" id="notice">
+  <div class="wrap">
+    <div class="titlerow"><h2>공지</h2><span class="sample">예시 문구예요. 직접 고쳐서 쓰세요.</span></div>
+    <div class="list">
+      <article class="item"><span class="date">[월.일]</span><div><h3>이번 주 암송 구절을 안내해요</h3><p>[암송 구절]을 가정에서 함께 읽고 외워 보세요.</p></div></article>
+      <article class="item"><span class="date">[월.일]</span><div><h3>성탄 발표회 준비 모임</h3><p>[장소]에서 [시간]에 모여요. 율동복은 [준비물]을 챙겨 주세요.</p></div></article>
+      <article class="item"><span class="date">[월.일]</span><div><h3>겨울 성경학교 신청을 받아요</h3><p>[신청 방법]으로 [마감일]까지 신청해 주세요.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="schedule">
+  <div class="wrap">
+    <div class="titlerow"><h2>일정</h2><span class="sample">[월] 예시 일정이에요.</span></div>
+    <div class="cards">
+      <div class="event"><div class="badge"><small>[월]</small><b>[일]</b></div><div><h3>성탄 발표회</h3><p>[시간] · [장소]</p></div></div>
+      <div class="event"><div class="badge"><small>[월]</small><b>[일]</b></div><div><h3>겨울 성경학교</h3><p>[시간] · [장소]</p></div></div>
+      <div class="event"><div class="badge"><small>[월]</small><b>[일]</b></div><div><h3>교사 기도회</h3><p>[시간] · [장소]</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec media" id="media">
+  <div class="wrap">
+    <h2>사진과 영상</h2>
+    <!-- 사진을 넣으려면 아래 div를 <img src="photos/파일이름.jpg" alt="설명"> 으로 바꾸세요 -->
+    <div class="photos">
+      <div class="ph a">[활동 사진 1]</div>
+      <div class="ph b">[활동 사진 2]</div>
+      <div class="ph c">[활동 사진 3]</div>
+    </div>
+    <div class="video">
+      <div>
+        <h3>주일학교 영상</h3>
+        <p>찬양 영상과 예배 모습을 유튜브에서 볼 수 있어요. 채널 주소: [유튜브 채널 주소]</p>
+      </div>
+      <a class="btn" href="https://www.youtube.com/">유튜브에서 보기</a>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<style>
-footer{padding:20px 0 48px;color:var(--mute);font-size:15px}
-</style>
-<footer><div class="wrap">포인트는 일요일에만 받을 수 있어요. 모은 포인트는 문방구에서 학용품으로 바꿔요.</div></footer>
+<footer>
+  <div class="wrap">
+    <div><span class="name">한영교회 주일학교</span><span class="tag">예수님과 함께 자라요</span></div>
+    <div class="info-lines"><span>장소: KICS 서초 캠퍼스 6층 예배당</span><span>예배: 주일 오전 9시 30분</span></div>
+  </div>
+</footer>
 
-<script>
-(function(){
-  var db=null, canEdit=false, kids=[], logs=[], sel=null, loaded={kids:false,log:false};
-  function $(s){return document.querySelector(s)}
-  function h(tag,props){
-    var e=document.createElement(tag),p=props||{};
-    for(var k in p){var v=p[k];
-      if(k==="class")e.className=v;
-      else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);
-      else if(v===true)e.setAttribute(k,"");
-      else if(v!==false&&v!=null)e.setAttribute(k,v);
-    }
-    for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}
-    return e;
-  }
-  function fmt(n){return Number(n).toLocaleString("ko-KR")}
-  function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-  function isSunday(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return false;return new Date(+m[1],+m[2]-1,+m[3]).getDay()===0}
-  function shortDate(s){var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||"");return m?(+m[1])+"월 "+(+m[2])+"일":""}
-  function rid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-  function rows(s){
-    var out=[],docs=s&&s.docs;
-    function add(d){var v=typeof d.data==="function"?d.data():d.data;out.push(Object.assign({id:d.id},v||{}))}
-    if(docs&&docs.forEach)docs.forEach(add);else if(s&&s.forEach)s.forEach(add);
-    return out;
-  }
-  function total(id){var t=0;logs.forEach(function(l){if(l.kidId===id)t+=Number(l.delta)||0});return t}
-
-  function renderList(){
-    var q=$("#q").value.trim().toLowerCase(),ul=$("#list");
-    ul.textContent="";
-    var shown=kids.filter(function(k){return !q||String(k.name||"").toLowerCase().indexOf(q)>=0})
-      .sort(function(a,b){return String(a.name).localeCompare(String(b.name),"ko")});
-    shown.forEach(function(k){
-      var b=h("button",{class:"kid",type:"button","aria-pressed":String(sel===k.id),onclick:function(){sel=k.id;renderAll()}},
-        h("span",{class:"n"},k.name),h("span",{class:"p"},fmt(total(k.id))+"점"));
-      ul.append(h("li",null,b));
-    });
-    var st=$("#status");
-    if(!loaded.kids||!loaded.log)st.textContent="불러오는 중이에요.";
-    else if(!kids.length)st.textContent=canEdit?"아직 등록된 친구가 없어요. 아래 선생님 메뉴에서 추가해 주세요.":"아직 등록된 친구가 없어요. 선생님이 등록하면 여기에 나와요.";
-    else if(!shown.length)st.textContent="찾는 이름이 없어요. 철자를 다시 확인해 보세요.";
-    else st.textContent="";
-  }
-
-  function renderDetail(){
-    var box=$("#detail"),k=kids.filter(function(x){return x.id===sel})[0];
-    if(!k){box.hidden=true;box.textContent="";return}
-    box.hidden=false;box.textContent="";
-    var mine=logs.filter(function(l){return l.kidId===k.id}).sort(function(a,b){
-      return (b.date||"").localeCompare(a.date||"")||(Number(b.ts)||0)-(Number(a.ts)||0)});
-    box.append(h("h2",null,k.name+" 친구의 포인트"));
-    box.append(h("div",{class:"total"},h("span",{class:"big"},fmt(total(k.id))),h("span",{class:"u"},"점")));
-    if(!mine.length){box.append(h("p",{class:"empty"},"아직 기록이 없어요. 일요일에 예배에 오면 포인트가 쌓여요."));return}
-    var ul=h("ul",{class:"hist","aria-label":"포인트 기록"});
-    mine.slice(0,30).forEach(function(l){
-      var d=Number(l.delta)||0;
-      var li=h("li",null,
-        h("span",{class:"d"},shortDate(l.date)),
-        h("span",{class:"r"},l.reason||""),
-        h("span",{class:"a "+(d>=0?"plus":"minus")},(d>=0?"+":"-")+fmt(Math.abs(d))));
-      if(canEdit)li.append(h("button",{class:"mini",type:"button","aria-label":shortDate(l.date)+" "+(l.reason||"")+" 기록 취소",onclick:function(){undo(l)}},"기록 취소"));
-      ul.append(li);
-    });
-    box.append(ul);
-    if(mine.length>30)box.append(h("p",{class:"note"},"최근 30개만 보여요."));
-  }
-
-  function renderTeacher(){
-    var t=$("#teacher");t.hidden=!canEdit;
-    var k=kids.filter(function(x){return x.id===sel})[0];
-    $("#selname").textContent=k?"선택한 친구: "+k.name+" ("+fmt(total(k.id))+"점)":"위에서 친구를 먼저 골라 주세요.";
-    updateHint();
-  }
-  function kindNow(){var r=document.querySelector('input[name="reason"]:checked');return r?r.getAttribute("data-kind"):"earn"}
-  function updateHint(){
-    $("#dayhint").textContent="날짜는 1월부터 12월까지 일요일만 고를 수 있어요.";
-  }
-  function renderAll(){renderList();renderDetail();renderTeacher()}
-
-  function say(id,text,cls){var m=$(id);m.textContent=text;m.className="msg "+(cls||"")}
-  function failMsg(){return "저장하지 못했어요. 선생님 권한이 있는지, 인터넷이 연결됐는지 확인해 주세요."}
-
-  async function addKid(){
-    var name=$("#newname").value.trim();
-    if(!name){say("#addmsg","이름을 입력해 주세요.","no");return}
-    if(kids.some(function(k){return k.name===name})){say("#addmsg","같은 이름이 이미 있어요. 구분할 수 있게 적어 주세요.","no");return}
-    try{
-      var id=rid("k");
-      await db.doc("kids/"+id).set({name:name});
-      $("#newname").value="";sel=id;say("#addmsg",name+" 친구를 추가했어요.","ok");
-    }catch(e){say("#addmsg",failMsg(),"no")}
-  }
-  async function apply(){
-    var k=kids.filter(function(x){return x.id===sel})[0];
-    if(!k){say("#applymsg","먼저 위에서 친구를 골라 주세요.","no");return}
-    var r=document.querySelector('input[name="reason"]:checked'),kind=r.getAttribute("data-kind"),date=$("#date").value,n=Math.floor(Number($("#amt").value));
-    if(!date){say("#applymsg","날짜를 골라 주세요.","no");return}
-    if(!(n>=1)){say("#applymsg","포인트는 1 이상의 숫자로 적어 주세요.","no");return}
-    if(kind==="earn"&&!isSunday(date)){say("#applymsg","포인트는 일요일에만 줄 수 있어요. 일요일 날짜를 골라 주세요.","no");return}
-    if(kind==="spend"&&n>total(k.id)){say("#applymsg","가진 포인트("+fmt(total(k.id))+"점)보다 많이 쓸 수 없어요.","no");return}
-    var btn=$("#apply");btn.disabled=true;
-    try{
-      await db.doc("log/"+rid("l")).set({kidId:k.id,name:k.name,delta:kind==="earn"?n:-n,reason:r.value,date:date,ts:Date.now()});
-      say("#applymsg",k.name+" 친구에게 "+r.value+" "+(kind==="earn"?"+":"-")+fmt(n)+"점을 기록했어요.","ok");
-    }catch(e){say("#applymsg",failMsg(),"no")}
-    btn.disabled=false;
-  }
-  async function undo(l){
-    try{await db.doc("log/"+l.id).delete();say("#applymsg","기록을 취소했어요.","ok")}
-    catch(e){say("#applymsg",failMsg(),"no")}
-  }
-
-  $("#q").addEventListener("input",renderList);
-  $("#addkid").addEventListener("click",addKid);
-  $("#apply").addEventListener("click",apply);
-  $("#date").addEventListener("input",updateHint);
-  $("#reasons").addEventListener("change",updateHint);
-  $("#newname").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addKid()}});
-  (function(){
-    var s=$("#date"),now=new Date();now.setHours(0,0,0,0);
-    var y=now.getFullYear(),d=new Date(y,0,1),latest=null,grp=null,gm=-1;
-    d.setDate(1+(7-d.getDay())%7);
-    for(;d.getFullYear()===y;d.setDate(d.getDate()+7)){
-      var m=d.getMonth()+1,dd=d.getDate();
-      if(m!==gm){gm=m;grp=document.createElement("optgroup");grp.label=y+"년 "+m+"월";s.append(grp)}
-      var o=document.createElement("option");
-      o.value=y+"-"+String(m).padStart(2,"0")+"-"+String(dd).padStart(2,"0");
-      o.textContent=m+"월 "+dd+"일 (일)";grp.append(o);
-      if(d<=now)latest=o;
-    }
-    if(latest)latest.selected=true;
-  })();
-  renderAll();
-
-  async function boot(){
-    if(!(window.claude&&window.claude.use)){$("#status").textContent="이 페이지는 Claude에서 열어야 포인트를 볼 수 있어요.";return}
-    var user=null;
-    try{user=await window.claude.use("user")}catch(e){}
-    try{canEdit=user?!!(await user.canEdit()):false}catch(e){canEdit=false}
-    try{db=await window.claude.use("db")}catch(e){db=null}
-    if(!db){$("#status").textContent="포인트를 불러오지 못했어요. 로그인한 뒤 다시 열어 주세요.";return}
-    var timer=setTimeout(function(){if(!(loaded.kids&&loaded.log))$("#status").textContent="불러오는 데 오래 걸리고 있어요. 잠시 뒤에 다시 열어 주세요."},10000);
-    function done(){if(loaded.kids&&loaded.log)clearTimeout(timer)}
-    function onErr(){clearTimeout(timer);$("#status").textContent="포인트를 볼 권한이 없어요. 선생님께 공유를 요청해 주세요."}
-    db.collection("kids").onSnapshot(function(s){kids=rows(s);loaded.kids=true;done();renderAll()},onErr);
-    db.collection("log").onSnapshot(function(s){logs=rows(s);loaded.log=true;done();renderAll()},onErr);
-    renderAll();
-  }
-  boot();
-})();
-</script>
 </body>
 </html>
